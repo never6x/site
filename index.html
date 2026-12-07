@@ -1,22 +1,105 @@
 <!DOCTYPE html>
-<body> 
-<title>web site</title>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>melonity</title>
 <style>
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     background-color: #000000;
     color: #eeeeee;
-    font-family: Arial, sans-serif;
+    font-family: Arial, Helvetica, sans-serif;
     margin: 0;
-    min-height: 100vh;
+    padding: 0;
+    -webkit-font-smoothing: antialiased;
+}
+
+.wrap {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 0 28px;
+}
+
+/* top bar */
+.topbar {
     display: flex;
     align-items: center;
-    justify-content: center;
+    justify-content: space-between;
+    padding: 22px 0;
+    border-bottom: 1px solid #1a1a1a;
+    font-size: 13px;
 }
-.card {
-    max-width: 480px;
-    margin: 0 auto;
-    padding: 32px;
-    text-align: center;
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.brand img {
+    width: 24px;
+    height: 24px;
+    display: block;
+    mix-blend-mode: lighten;
+}
+
+.status {
+    font-family: Consolas, monospace;
+    color: #888888;
+    font-size: 12px;
+}
+
+.status b {
+    color: #eeeeee;
+    font-weight: normal;
+}
+
+/* hero */
+.hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    padding: 68px 0 64px;
+    border-bottom: 1px solid #1a1a1a;
+}
+
+.hero-left {
+    max-width: 440px;
+}
+
+.hero-left h1 {
+    margin: 0 0 12px;
+    font-size: 42px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: #ffffff;
+}
+
+.hero-left p {
+    margin: 0 0 28px;
+    color: #888888;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
 }
 
 .button {
@@ -26,16 +109,244 @@ body {
     color: #000000;
     padding: 12px 34px;
     border-radius: 20px;
-    font-size: 16px;
+    font-size: 15px;
+    font-weight: 700;
+    transition: background-color 0.15s ease;
 }
+
 .button:hover {
     background-color: #cecece;
 }
+
+.button-ghost {
+    display: inline-block;
+    text-decoration: none;
+    background-color: #000000;
+    color: #cccccc;
+    padding: 11px 24px;
+    border-radius: 20px;
+    border: 1px solid #262626;
+    font-size: 14px;
+    transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.button-ghost:hover {
+    border-color: #555555;
+    color: #ffffff;
+}
+
+.build-note {
+    margin-top: 16px;
+    font-family: Consolas, monospace;
+    font-size: 12px;
+    color: #555555;
+}
+
+.hero-logo img {
+    width: 190px;
+    height: 190px;
+    display: block;
+    mix-blend-mode: lighten;
+    user-select: none;
+}
+
+/* features grid */
+.section-label {
+    font-family: Consolas, monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #555555;
+    margin: 44px 0 18px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-top: 1px solid #1a1a1a;
+    border-left: 1px solid #1a1a1a;
+}
+
+.cell {
+    padding: 22px 20px;
+    border-right: 1px solid #1a1a1a;
+    border-bottom: 1px solid #1a1a1a;
+}
+
+.cell-num {
+    font-family: Consolas, monospace;
+    font-size: 11px;
+    color: #555555;
+    margin-bottom: 8px;
+}
+
+.cell h3 {
+    margin: 0 0 8px;
+    font-size: 16px;
+    font-weight: 700;
+    color: #eeeeee;
+}
+
+.cell p {
+    margin: 0;
+    font-size: 13.5px;
+    color: #7d7d7d;
+    line-height: 1.55;
+}
+
+/* two-column info: install + specs */
+.split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 36px;
+    padding: 44px 0;
+    border-bottom: 1px solid #1a1a1a;
+}
+
+.split h2 {
+    margin: 0 0 16px;
+    font-size: 13px;
+    font-family: Consolas, monospace;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #555555;
+    font-weight: normal;
+}
+
+.steps {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.steps li {
+    display: flex;
+    gap: 12px;
+    padding: 9px 0;
+    border-bottom: 1px solid #121212;
+    font-size: 14px;
+    color: #cccccc;
+}
+
+.steps li span {
+    font-family: Consolas, monospace;
+    color: #555555;
+}
+
+.kv {
+    font-family: Consolas, monospace;
+    font-size: 13px;
+}
+
+.kv-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 9px 0;
+    border-bottom: 1px solid #121212;
+}
+
+.kv-row span:first-child {
+    color: #666666;
+}
+
+.kv-row span:last-child {
+    color: #dddddd;
+}
+
+/* changelog */
+.log {
+    padding-bottom: 44px;
+    border-bottom: 1px solid #1a1a1a;
+}
+
+.log-row {
+    display: grid;
+    grid-template-columns: 110px 1fr;
+    gap: 16px;
+    padding: 11px 0;
+    border-bottom: 1px solid #111111;
+    font-size: 13.5px;
+}
+
+.log-date {
+    font-family: Consolas, monospace;
+    color: #555555;
+    font-size: 12.5px;
+}
+
+.log-text {
+    color: #aaaaaa;
+}
+
+/* footer */
+.footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 26px 0 40px;
+    font-family: Consolas, monospace;
+    font-size: 12px;
+    color: #4d4d4d;
+}
+
+.footer a {
+    color: #777777;
+    text-decoration: none;
+    margin-left: 18px;
+}
+
+.footer a:hover {
+    color: #ffffff;
+}
+
+@media (max-width: 640px) {
+    .hero {
+        flex-direction: column-reverse;
+        text-align: center;
+        padding: 44px 0;
+    }
+    .actions {
+        justify-content: center;
+    }
+    .hero-logo img {
+        width: 140px;
+        height: 140px;
+    }
+    .grid, .split {
+        grid-template-columns: 1fr;
+    }
+    .log-row {
+        grid-template-columns: 1fr;
+        gap: 4px;
+    }
+}
 </style>
-<div class="card">
-<img src ="Aq.png" width="200">
-<h1>hi, never</h1>
-<a class="button" href="https://youtu.be/dQw4w9WgXcQ?si=yuKfJtm9cVe5yBKj">download</a>
-<ul>
-</div>
+</head>
+<body>
+
+<div class="wrap">
+    <header class="topbar">
+        <a class="brand" href="#">
+            <img src="M.png" alt="">
+            <span>melonity</span>
+        </a>
+        <div class="status">build <b>07.11.2026</b></div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-left">
+
+            <div class="actions">
+                <a class="button" href="https://drive.google.com/file/d/1FztyXgX2Djv9oNP3EYiLuNjNaVsbA4WY/view?usp=sharing">download</a>
+                <h2>кряк обновлен: 07.11.26</h2>
+            </div>
+        </div>
+        <div class="hero-logo">
+            <img src="M.png" alt="melonity">
+        </div>
+    </section>
+
+
+
 </body>
+</html>
